@@ -10,12 +10,12 @@ describe('res', function(){
       var app = express();
 
       app.use(function(req, res){
-        res.redirect('http://google.com');
+        res.redirect('https://google.com');
       });
 
       request(app)
       .get('/')
-      .expect('location', 'http://google.com')
+      .expect('location', 'https://google.com')
       .expect(302, done)
     })
 
@@ -51,12 +51,12 @@ describe('res', function(){
       var app = express();
 
       app.use(function(req, res){
-        res.redirect(303, 'http://google.com');
+        res.redirect(303, 'https://google.com');
       });
 
       request(app)
       .get('/')
-      .expect('Location', 'http://google.com')
+      .expect('Location', 'https://google.com')
       .expect(303, done)
     })
   })
@@ -66,13 +66,13 @@ describe('res', function(){
       var app = express();
 
       app.use(function(req, res){
-        res.redirect('http://google.com');
+        res.redirect('https://google.com');
       });
 
       request(app)
         .head('/')
         .expect(302)
-        .expect('Location', 'http://google.com')
+        .expect('Location', 'https://google.com')
         .expect(utils.shouldNotHaveBody())
         .end(done)
     })
