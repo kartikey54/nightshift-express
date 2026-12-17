@@ -610,7 +610,7 @@ describe('Router', function () {
       });
 
       router.param('ms', function (req, res, next, ms) {
-        ms = parseInt(ms, 10);
+        ms = Number.parseInt(ms, 10);
         req.ms = ms;
         setTimeout(next, ms);
       });
