@@ -305,7 +305,7 @@ describe('app.router', function () {
       var router = new express.Router({ mergeParams: true });
 
       router.get('/:action', function (req, res) {
-        var keys = Object.keys(req.params).sort();
+        var keys = Object.keys(req.params).sort(function (a, b) { return a.localeCompare(b) });
         res.send(keys.map(function (k) { return [k, req.params[k]] }));
       });
 
@@ -321,7 +321,7 @@ describe('app.router', function () {
       var router = new express.Router({ mergeParams: true });
 
       router.get('/:thing', function (req, res) {
-        var keys = Object.keys(req.params).sort();
+        var keys = Object.keys(req.params).sort(function (a, b) { return a.localeCompare(b) });
         res.send(keys.map(function (k) { return [k, req.params[k]] }));
       });
 
@@ -337,7 +337,7 @@ describe('app.router', function () {
       var router = new express.Router({ mergeParams: true });
 
       router.get(/^\/(.*)\.(.*)/, function (req, res) {
-        var keys = Object.keys(req.params).sort();
+        var keys = Object.keys(req.params).sort(function (a, b) { return a.localeCompare(b) });
         res.send(keys.map(function (k) { return [k, req.params[k]] }));
       });
 
@@ -353,7 +353,7 @@ describe('app.router', function () {
       var router = new express.Router({ mergeParams: true });
 
       router.get(/\/(.*)/, function (req, res) {
-        var keys = Object.keys(req.params).sort();
+        var keys = Object.keys(req.params).sort(function (a, b) { return a.localeCompare(b) });
         res.send(keys.map(function (k) { return [k, req.params[k]] }));
       });
 
@@ -369,7 +369,7 @@ describe('app.router', function () {
       var router = new express.Router({ mergeParams: true });
 
       router.get(/\/name:(\w+)/, function (req, res) {
-        var keys = Object.keys(req.params).sort();
+        var keys = Object.keys(req.params).sort(function (a, b) { return a.localeCompare(b) });
         res.send(keys.map(function (k) { return [k, req.params[k]] }));
       });
 
