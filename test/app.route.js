@@ -90,7 +90,8 @@ describe('app.route', function(){
       var route = app.route('/foo')
 
       route.all(function createError (req, res, next) {
-        return Promise.reject()
+        var noReason
+        return Promise.reject(noReason)
       })
 
       route.all(function helloWorld (req, res) {
@@ -157,7 +158,8 @@ describe('app.route', function(){
         })
 
         route.all(function handleError (err, req, res, next) {
-          return Promise.reject()
+          var noReason
+          return Promise.reject(noReason)
         })
 
         route.all(function handleError (err, req, res, next) {
