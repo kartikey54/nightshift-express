@@ -14,14 +14,31 @@ var app = module.exports = express();
 app.engine('md', function(str, options, fn){
   try {
     var html = md(str);
-    html = html.replace(/\{([^}]+)\}/g, function(_, name){
-      return options[name] || '';
-    });
+    html = replaceVars(html, options);
     fn(null, html);
   } catch(err) {
     fn(err);
   }
 });
+
+// replace {name} placeholders with option values (linear scan)
+function replaceVars(str, options){
+  var out = '';
+  var pos = 0;
+  var i = str.indexOf('{');
+  while (i !== -1) {
+    var j = str.indexOf('}', i + 1);
+    if (j === -1) break;
+    if (j > i + 1) {
+      out += str.slice(pos, i) + (options[str.slice(i + 1, j)] || '');
+      pos = j + 1;
+      i = str.indexOf('{', pos);
+    } else {
+      i = str.indexOf('{', i + 1);
+    }
+  }
+  return out + str.slice(pos);
+}
 
 // pointing to a particular github repo to load files from it
 app.set('views', 'expressjs/express');
