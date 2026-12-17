@@ -197,14 +197,14 @@ describe('res', function(){
       var app = express();
 
       app.use(function(req, res){
-        res.redirect('http://google.com');
+        res.redirect('https://google.com');
       });
 
       request(app)
         .get('/')
         .set('Accept', 'application/octet-stream')
         .expect(302)
-        .expect('location', 'http://google.com')
+        .expect('location', 'https://google.com')
         .expect('content-length', '0')
         .expect(utils.shouldNotHaveHeader('Content-Type'))
         .expect(utils.shouldNotHaveBody())
