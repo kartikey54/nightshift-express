@@ -74,7 +74,7 @@ app.get('/client.js', function(req, res){
  * Start the Server
  */
 
-(async () => {
+void (async () => {
   await initializeRedis();
   if (!module.parent) {
     app.listen(3000);
