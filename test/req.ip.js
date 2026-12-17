@@ -1,5 +1,6 @@
 'use strict'
 
+var assert = require('assert')
 var express = require('../')
   , request = require('supertest');
 
@@ -73,14 +74,21 @@ describe('req', function(){
       describe('when "trust proxy" is disabled', function(){
         it('should return the remote address', function(done){
           var app = express();
+          var expected;
 
           app.use(function(req, res, next){
+            expected = getExpectedClientAddress(req.socket.server);
             res.send(req.ip);
           });
 
-          var test = request(app).get('/')
-          test.set('X-Forwarded-For', 'client, p1, p2')
-          test.expect(200, getExpectedClientAddress(test._server), done);
+          request(app)
+          .get('/')
+          .set('X-Forwarded-For', 'client, p1, p2')
+          .expect(200)
+          .expect(function (res) {
+            assert.strictEqual(res.text, expected)
+          })
+          .end(done)
         })
       })
     })
@@ -88,15 +96,22 @@ describe('req', function(){
     describe('when X-Forwarded-For is not present', function(){
       it('should return the remote address', function(done){
         var app = express();
+        var expected;
 
         app.enable('trust proxy');
 
         app.use(function(req, res, next){
+          expected = getExpectedClientAddress(req.socket.server);
           res.send(req.ip);
         });
 
-        var test = request(app).get('/')
-        test.expect(200, getExpectedClientAddress(test._server), done)
+        request(app)
+        .get('/')
+        .expect(200)
+        .expect(function (res) {
+          assert.strictEqual(res.text, expected)
+        })
+        .end(done)
       })
     })
   })
