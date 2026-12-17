@@ -10,7 +10,7 @@ describe('app', function(){
 
       app.param(['id', 'uid'], function(req, res, next, id){
         id = Number(id);
-        if (isNaN(id)) return next('route');
+        if (Number.isNaN(id)) return next('route');
         req.params.id = id;
         next();
       });
@@ -42,7 +42,7 @@ describe('app', function(){
 
       app.param('id', function(req, res, next, id){
         id = Number(id);
-        if (isNaN(id)) return next('route');
+        if (Number.isNaN(id)) return next('route');
         req.params.id = id;
         next();
       });
