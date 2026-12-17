@@ -29,8 +29,8 @@ describe('req', function(){
 
       request(app)
       .post('/')
-      .set('Referrer', 'http://foobar.com')
-      .expect('http://foobar.com', done);
+      .set('Referrer', 'https://foobar.com')
+      .expect('https://foobar.com', done);
     })
 
     it('should throw missing header name', function (done) {
