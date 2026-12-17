@@ -71,7 +71,7 @@ describe('res', function(){
         var app = express()
 
         app.use(function (req, res) {
-          res.cookie('name', 'tobi', { expires: new Date(NaN) })
+          res.cookie('name', 'tobi', { expires: new Date(Number.NaN) })
           res.end()
         })
 
