@@ -193,7 +193,7 @@ describe('res', function () {
         var app = express();
 
         app.use(function (req, res) {
-          res.status(NaN).end();
+          res.status(Number.NaN).end();
         });
 
         request(app)
