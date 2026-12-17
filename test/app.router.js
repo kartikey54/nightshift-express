@@ -8,8 +8,9 @@ var express = require('../')
 
 var shouldSkipQuery = require('./support/utils').shouldSkipQuery
 
-function sortedParamKeys (req) {
-  return Object.keys(req.params).sort(function (a, b) { return a.localeCompare(b) })
+function sendSortedParams (req, res) {
+  var keys = Object.keys(req.params).sort(function (a, b) { return a.localeCompare(b) })
+  res.send(keys.map(function (k) { return [k, req.params[k]] }))
 }
 
 describe('app.router', function () {
@@ -308,10 +309,7 @@ describe('app.router', function () {
       var app = express();
       var router = new express.Router({ mergeParams: true });
 
-      router.get('/:action', function (req, res) {
-        var keys = sortedParamKeys(req);
-        res.send(keys.map(function (k) { return [k, req.params[k]] }));
-      });
+      router.get('/:action', sendSortedParams);
 
       app.use('/user/:user', router);
 
@@ -324,10 +322,7 @@ describe('app.router', function () {
       var app = express();
       var router = new express.Router({ mergeParams: true });
 
-      router.get('/:thing', function (req, res) {
-        var keys = sortedParamKeys(req);
-        res.send(keys.map(function (k) { return [k, req.params[k]] }));
-      });
+      router.get('/:thing', sendSortedParams);
 
       app.use('/user/:thing', router);
 
@@ -340,10 +335,7 @@ describe('app.router', function () {
       var app = express();
       var router = new express.Router({ mergeParams: true });
 
-      router.get(/^\/(.*)\.(.*)/, function (req, res) {
-        var keys = sortedParamKeys(req);
-        res.send(keys.map(function (k) { return [k, req.params[k]] }));
-      });
+      router.get(/^\/(.*)\.(.*)/, sendSortedParams);
 
       app.use(/^\/user\/id:(\d+)/, router);
 
@@ -356,10 +348,7 @@ describe('app.router', function () {
       var app = express();
       var router = new express.Router({ mergeParams: true });
 
-      router.get(/\/(.*)/, function (req, res) {
-        var keys = sortedParamKeys(req);
-        res.send(keys.map(function (k) { return [k, req.params[k]] }));
-      });
+      router.get(/\/(.*)/, sendSortedParams);
 
       app.use(/^\/user\/id:(\d+)\/name:(\w+)/, router);
 
@@ -372,10 +361,7 @@ describe('app.router', function () {
       var app = express();
       var router = new express.Router({ mergeParams: true });
 
-      router.get(/\/name:(\w+)/, function (req, res) {
-        var keys = sortedParamKeys(req);
-        res.send(keys.map(function (k) { return [k, req.params[k]] }));
-      });
+      router.get(/\/name:(\w+)/, sendSortedParams);
 
       app.use(/\/user\/id:(\d+)/, router);
 
@@ -388,10 +374,7 @@ describe('app.router', function () {
       var app = express();
       var router = new express.Router({ mergeParams: true });
 
-      router.get('/:name', function (req, res) {
-        var keys = sortedParamKeys(req);
-        res.send(keys.map(function (k) { return [k, req.params[k]] }));
-      });
+      router.get('/:name', sendSortedParams);
 
       app.use('/user/', function (req, res, next) {
         req.params = 3; // wat?
@@ -413,8 +396,7 @@ describe('app.router', function () {
 
       app.use(/\/user\/id:(\d+)/, function (req, res, next) {
         router(req, res, function (err) {
-          var keys = sortedParamKeys(req);
-          res.send(keys.map(function (k) { return [k, req.params[k]] }));
+          sendSortedParams(req, res);
         });
       });
 
